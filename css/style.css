@@ -67,21 +67,15 @@ h2{font-size:clamp(3.4rem,9vw,8.5rem);text-wrap:balance}
 #sentence .w.hi{color:var(--white)}
 .note{max-width:34rem;margin-top:2.5rem}
 
-/* ---------- research: the paper is the exhibit ---------- */
-.research{background:var(--ink);color:var(--white);padding-bottom:clamp(5rem,12vh,8rem)}
-#heat{width:100%;height:clamp(9rem,26vh,17rem);image-rendering:pixelated}
-.research h2{font-size:clamp(2.6rem,5vw,4.6rem);color:var(--sun);margin-block:clamp(3rem,8vh,5rem) 1.6rem}
-.paper h3{font-size:clamp(1.9rem,4.9vw,4.7rem);font-weight:600;line-height:1.2;letter-spacing:-.02em;text-align:start;text-wrap:balance}
-.authors{text-align:right;margin-top:1.4rem;font-size:1.125rem;color:#c9cdf2}
+/* ---------- research: one compact band ---------- */
+.research{background:var(--ink);color:var(--white);padding-block:clamp(3.5rem,8vh,5rem)}
+.research h2{font-size:clamp(2.4rem,4vw,3.6rem);color:var(--sun);margin-bottom:1.4rem}
+.paper{display:grid;grid-template-columns:1.15fr 1fr;gap:1.6rem clamp(2rem,6vw,6rem);align-items:start}
+.paper h3{font-size:clamp(1.6rem,2.9vw,2.7rem);font-weight:600;line-height:1.4;text-wrap:balance}
+.authors{text-align:right;margin-top:1rem;color:#c9cdf2}
 .authors b{color:var(--white);font-weight:600}
-.p-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem clamp(2rem,6vw,6rem);align-items:start;margin-top:clamp(2.5rem,7vh,4.5rem);border-top:2px solid #ffffff40;padding-top:2rem}
-.abstract{font-size:1.1875rem;max-width:36rem}
-.paper dl{display:flex;flex-wrap:wrap;gap:1.4rem 3.5rem}
-.paper dt{color:#c9cdf2}
-.paper dd{font:700 clamp(3rem,5.6vw,5rem)/1 var(--display);text-align:right}
-.p-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1.4rem 3rem;margin-top:clamp(2.5rem,6vh,4rem)}
-.p-foot p{max-width:36rem;color:#c9cdf2}
-.research .btn{--bc:var(--ink);font-size:1.125rem}
+.venue{color:#c9cdf2;margin-top:.7rem}
+.research .btn{--bc:var(--ink);margin-top:1.4rem}
 
 /* ---------- work: name and picture, cold to hot ---------- */
 .work{background:var(--ice)}
@@ -212,7 +206,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:cen
   .role,.hero-links{position:relative;inset:auto;width:auto}
   .brand{font-size:1.15rem}
   .hero-links{padding-left:4.2rem}
-  .p-grid{grid-template-columns:1fr}
+  .paper{grid-template-columns:1fr}
   footer{padding-bottom:5.2rem}
   .hero-links{flex-direction:row;align-items:stretch}
   .hero-links .btn{flex:1;text-align:center;padding-inline:.5rem}

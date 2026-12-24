@@ -5,7 +5,6 @@ Static, animated, Arabic-first portfolio. HTML, CSS and vanilla JavaScript: no f
 ```
 index.html        content
 css/style.css     design tokens, layout, scroll-driven motion
-js/heat.js        heatmap band above the paper
 js/main.js        nav, attention sentence, case study, course filter, contact
 assets/           portrait, project screenshots, fonts, icons
 ```
