@@ -244,8 +244,7 @@ h2::after{content:"";display:block;width:1.5em;height:.2em;margin-top:.06em;back
 #sentence{font-weight:500}
 #sentence .w{border-radius:.35rem}
 #sentence .w.on{background:var(--ink);color:#fff}#sentence .w.hi{color:var(--ink)}
-.note-row{display:flex;justify-content:space-between;align-items:end;gap:2rem;margin-top:3rem}
-.note{margin:0;color:var(--soft)}.d-net{width:min(30rem,44%);flex:none}
+.note{color:var(--soft)}
 
 .panel{color:var(--ink)}
 .panel h3{font-size:min(9.5vw,15svh);line-height:1.5;padding-top:1.2svh}
@@ -279,7 +278,6 @@ footer{border-top:1px solid #1615142e}
   @keyframes draw{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0)}}
 }}
 @media (max-width:860px){
-  .note-row{flex-direction:column;align-items:center;gap:2.5rem}.d-net{width:88%}
   .panel h3,.panel.mid h3{font-size:14vw}
   .screen{width:calc(100vw - 2*var(--pad));margin-bottom:0}
   .panel{align-content:center;gap:.6rem}
@@ -287,24 +285,33 @@ footer{border-top:1px solid #1615142e}
   .acc p{padding-inline-start:0}.ico{width:2.8rem;height:2.8rem;padding:.65rem}
 }
 
-/* ---------- hero: headline across the top, photo in the centre, always inside one screen ---------- */
+/* ---------- hero: the photo on top in its own room, headline under it, buttons last; always one screen ---------- */
 .brand{font-size:1.45rem}
-.intro{position:relative;height:100svh;overflow:hidden;background:var(--paper);display:grid;grid-template:"h h h" auto "r p l" minmax(0,1fr)/minmax(0,1fr) auto minmax(0,1fr);column-gap:clamp(1rem,3vw,3.5rem);row-gap:min(1.6rem,2.5svh);padding:max(4.4rem,11svh) var(--pad) 0}
-.intro h1{grid-area:h;text-align:center;font-weight:700;font-size:min(3.25vw,9svh);line-height:1.5}
+.intro{height:100svh;overflow:hidden;background:var(--paper);display:grid;grid-template:minmax(0,1fr) auto auto auto/minmax(0,1fr);justify-items:center;text-align:center;padding-bottom:min(2.2rem,3.4svh)}
+.intro-pic{position:relative;justify-self:stretch;min-height:0;container-type:size;overflow:clip;display:flex;justify-content:center;align-items:flex-end;padding-top:4.6rem;background:var(--peach);border-bottom:3px solid var(--ink)}
+/* the sleeves are cut square in the photo's last 18%, so that part sits below the floor line */
+.pic{--w:min(48vw,121cqh);position:relative;width:var(--w);aspect-ratio:1;flex:none;translate:0 17.5%}
+.pic img{width:100%;height:100%}
+.d-books,.d-lamp,.d-pot{position:absolute}
+.d-books{left:11%;width:min(16vw,30svh);bottom:36%}
+.d-lamp{right:21%;top:0;width:min(9vw,16svh)}
+.d-pot{right:8%;bottom:0;width:min(8.5vw,16svh)}
+.swing{transform-origin:60px 0;animation:swing 4.5s ease-in-out infinite}
+@keyframes swing{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+.intro h1{font-weight:700;font-size:min(3.25vw,6.4svh);line-height:1.5;margin-top:min(1.3rem,2.2svh)}
 .intro h1 span{display:inline-block;white-space:nowrap;transition:font-weight .5s}
 .js .intro h1 span{animation:focus 1.1s both cubic-bezier(.2,.7,.2,1)}
 .js .intro h1 span:nth-child(2){animation-delay:.2s}.js .intro h1 span:nth-child(3){animation-delay:.4s}
-.intro>p{grid-area:r;align-self:center;font-size:clamp(1rem,1.7vw,1.6rem);font-weight:500;line-height:1.7;max-width:11em}
-.intro-links{grid-area:l;align-self:center;justify-self:end;display:flex;flex-direction:column;gap:.8rem;text-align:center}
-.intro-pic{grid-area:p;display:flex;justify-content:center;align-items:flex-end;min-height:0;container-type:size;width:min(50vw,90svh)}
-/* the sleeves are cut square in the photo's last 18%, so that part sits below the edge of the section */
-.pic{position:relative;width:min(100cqw,121cqh);aspect-ratio:1;flex:none;translate:0 17.5%}
-.pic img{width:100%;height:100%}
-.d-books,.d-lamp{position:absolute}
-.d-books{left:-4%;width:28%;bottom:54%}.d-lamp{right:4%;width:17%;top:4%}
-.swing{transform-origin:60px 0;animation:swing 4.5s ease-in-out infinite}
-@keyframes swing{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
-.intro::after{content:"";position:absolute;inset:auto var(--pad) 0;height:3px;background:var(--ink)}
+.intro>p{font-size:clamp(1rem,1.4vw,1.3rem);line-height:1.7;color:var(--soft)}
+.intro-links{display:flex;gap:.8rem;margin-top:min(1.2rem,2.2svh)}
+.intro-links .btn{white-space:nowrap}
+
+/* ---------- about: sentence and drawing side by side ---------- */
+.about{padding-block:clamp(5rem,14vh,8rem)}
+.about-grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);align-items:center;gap:clamp(2rem,5vw,5rem)}
+#sentence{font-size:clamp(1.35rem,2.55vw,2.4rem);line-height:2}
+.note{margin-top:1.6rem;font-size:1rem}
+.d-net{width:100%}
 
 /* ---------- the other sections in the same identity ---------- */
 .case-head h2,.split h2,.journey h2,.courses h2,.explain h2{font-size:clamp(2.6rem,5.6vw,5rem)}
@@ -341,19 +348,34 @@ footer{border-top:1px solid #1615142e}
   .axis{font-size:.9rem}.bar b{font-size:.9rem}
   .d-side{width:25vw}
 }
+@media (max-width:860px){
+  .about{padding-block:4.5rem}
+  .about-grid{grid-template-columns:minmax(0,1fr);gap:2.2rem}
+  #sentence{font-size:clamp(1.25rem,5.6vw,1.7rem);line-height:1.95}
+  .note{margin-top:1.1rem;font-size:.95rem}
+  .d-net{width:min(17rem,70%);margin-inline:auto}
+}
 @media (max-width:860px) and (orientation:portrait){
   .brand{font-size:1.2rem}
-  .intro{grid-template:"h" auto "r" auto "l" auto "p" minmax(0,1fr)/minmax(0,1fr);row-gap:0;text-align:center}
-  .intro h1{font-size:min(8.6vw,6.2svh);line-height:1.45}
+  .intro{padding-bottom:1.4rem}
+  .intro-pic{padding-top:4.2rem}
+  .pic{--w:min(118cqw,121cqh);translate:0 max(0px,var(--w) - 100cqh)}
+  .d-pot{display:none}
+  .d-books{left:3%;width:min(22%,13svh);bottom:52%}
+  .d-lamp{right:5%;width:min(17%,10svh);top:4.3rem}
+  .intro h1{font-size:min(8vw,5.2svh);line-height:1.42;margin-top:min(1rem,1.8svh)}
   .intro h1 span{display:block}
-  .intro>p{font-size:min(1.05rem,2.9svh);margin-top:.3rem;max-width:none;font-weight:400}
-  .intro-links{flex-direction:row;justify-self:stretch;margin-block:min(1.2rem,2.2svh)}
-  .intro-links .btn{flex:1;padding:min(.65rem,1.3svh) .4rem}
-  .intro-pic{width:auto;margin-inline:calc(var(--pad)*-1)}
-  .pic{--w:min(118cqw,121cqh);width:var(--w);translate:0 max(0px,var(--w) - 100cqh)}
-  .d-books{left:9%;width:20%}.d-lamp{right:10%}
-  .intro::after{inset-inline:0}
+  .intro>p{font-size:min(1.02rem,2.9svh);margin-top:.2rem}
+  /* the floating WhatsApp icon takes the free place at the end of this row */
+  .intro-links{justify-self:stretch;gap:.6rem;margin-top:min(1.1rem,2svh);padding-right:var(--pad);padding-left:5.2rem}
+  .intro-links .btn{flex:1;padding:.6rem .2rem;font-size:min(1.0625rem,4.4vw)}
+}
+@media (max-height:520px) and (orientation:landscape){
+  .intro{grid-template:"h p" 1.4fr "r p" auto "l p" 1fr/1.15fr 1fr;padding-bottom:0}
+  .intro-pic{grid-area:p;padding-top:1rem}.pic{--w:min(118cqw,121cqh)}
+  .intro h1{grid-area:h;align-self:end;font-size:min(4.2vw,11svh)}.intro h1 span{display:block}
+  .intro>p{grid-area:r}.intro-links{grid-area:l;align-self:start}
+  .d-books,.d-lamp,.d-pot{display:none}
 }
 @media (max-width:860px){.steps li>img{border:3px solid var(--ink);border-radius:.9rem}}
-@media (max-height:520px) and (orientation:landscape){.intro-links{margin-left:3.6rem}.intro-links .btn{white-space:nowrap;padding-inline:1rem}}
 @media (prefers-reduced-motion:reduce){.swing,.steam,.dash,.trail{animation:none!important}}
