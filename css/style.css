@@ -405,3 +405,21 @@ footer{border-top:1px solid #1615142e}
 @media (max-width:860px){.axis span:nth-child(6){visibility:hidden}}
 /* everything on the desk touches the line */
 .d-mug,.d-laptop,.d-phones,.d-robot,.d-pot{margin-bottom:-2px}
+
+/* ---------- fit: small phones, tablets and phones held sideways ---------- */
+@media (max-width:360px){.social{gap:.45rem}.social a{width:2.9rem;height:2.9rem}}
+@media (max-width:389px){.gantt li[style*="n:3"] .bar b{right:calc(100% + .5rem);color:var(--ink)}}
+@media (min-width:861px) and (max-width:1180px){
+  .gantt li{grid-template-columns:minmax(0,17rem) 1fr}
+  .axis{grid-template-columns:minmax(0,17rem) repeat(5,2fr) 1fr 1fr;font-size:.85rem}
+  .bar b{font-size:.82rem;right:.5rem}
+}
+/* keeps the copyright line clear of the floating WhatsApp icon */
+@media (min-width:861px) and (max-width:1500px){footer{padding-bottom:5.2rem}}
+@media (max-height:520px) and (orientation:landscape){
+  .panel{--h:100svh;min-height:0;align-content:end;gap:0}
+  .panel h3,.panel.mid h3,.panel.long h3{font-size:13svh;line-height:1.5;padding-top:0}
+  .screen{width:min(80vw,104svh);margin-bottom:4svh;padding:.35rem;border-width:3px}
+  .question{min-height:0;font-size:1.1rem;padding-block:.6rem}
+}
+@media (max-height:520px) and (orientation:landscape){#menu button{margin-bottom:0}#menu a{font-size:1.7rem;line-height:1.5}}
