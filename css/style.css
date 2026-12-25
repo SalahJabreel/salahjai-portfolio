@@ -292,7 +292,8 @@ footer{border-top:1px solid #1615142e}
 .pic img{width:100%;height:100%}
 .d-books,.d-lamp,.d-pot{position:absolute}
 .d-books{left:11%;width:min(16vw,30svh);bottom:36%}
-.d-lamp{right:21%;top:0;width:min(9vw,16svh)}
+/* hangs in the gap between the name and the first menu link, at every width */
+.d-lamp{right:max(25%,var(--pad) + 14.5rem);top:0;width:min(8vw,15svh)}
 .d-pot{right:8%;bottom:0;width:min(8.5vw,16svh)}
 .swing{transform-origin:60px 0;animation:swing 4.5s ease-in-out infinite}
 @keyframes swing{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
@@ -311,7 +312,7 @@ footer{border-top:1px solid #1615142e}
 /* ---------- about: sentence and drawing side by side ---------- */
 .about{padding-block:clamp(5rem,14vh,8rem)}
 .about-grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);align-items:center;gap:clamp(2rem,5vw,5rem)}
-#sentence{font-size:clamp(1.35rem,2.55vw,2.4rem);line-height:2}
+#sentence{font-size:clamp(1.3rem,2.15vw,2.05rem);line-height:2}
 .d-net{width:100%}
 
 /* ---------- the other sections in the same identity ---------- */
@@ -352,7 +353,7 @@ footer{border-top:1px solid #1615142e}
 @media (max-width:860px){
   .about{padding-block:4.5rem}
   .about-grid{grid-template-columns:minmax(0,1fr);gap:2.2rem}
-  #sentence{font-size:clamp(1.25rem,5.6vw,1.7rem);line-height:1.95}
+  #sentence{font-size:clamp(1.15rem,5.1vw,1.6rem);line-height:1.95}
   .d-net{width:min(17rem,70%);margin-inline:auto}
 }
 @media (max-width:860px) and (orientation:portrait){
