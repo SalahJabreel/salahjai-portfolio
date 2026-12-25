@@ -116,11 +116,6 @@ h2{font-size:clamp(3.4rem,9vw,8.5rem);text-wrap:balance}
 
 /* ---------- explain ---------- */
 .explain{background:#5a32f2;color:var(--white);padding-block:clamp(6rem,16vh,10rem)}
-.topics{display:flex;flex-wrap:wrap;align-items:baseline;gap:.1rem clamp(.9rem,2.2vw,2.2rem);margin-block:2rem 1.6rem}
-.topics .s1{--z:.62}.topics .s2{--z:.95}.topics .s3{--z:1.45}
-.topics button{font:400 calc(clamp(2.5rem,5.2vw,4.8rem)*var(--z))/1.2 var(--display);font-variation-settings:'ELSH' 2,'ELGR' 1;color:var(--white);background:none;border:0;cursor:pointer;padding:.02em .16em .06em;transition:font-weight .35s,background .2s,color .2s}
-.topics button:hover{font-weight:700}
-.topics button[aria-pressed=true]{font-weight:700;background:var(--white);color:#5a32f2}
 /* stays at the bottom of the screen like a video caption while the list scrolls */
 .question{position:sticky;bottom:0;background:#5a32f2;border-top:2px solid var(--white);font-size:clamp(1.3rem,2.9vw,2.5rem);font-weight:600;line-height:1.5;min-height:calc(3em + 1.6rem);padding-block:.8rem;padding-left:4.5rem;display:flex;align-items:center}
 
@@ -246,8 +241,12 @@ h2::after{content:"";display:block;width:1.5em;height:.2em;margin-top:.06em;back
 
 .panel{color:var(--ink)}
 .panel h3{font-size:min(9.5vw,15svh);line-height:1.5;padding-top:1.2svh}
-.screen{grid-area:2/1;position:relative;width:min(80vw,109svh);margin-bottom:5svh;border:4px solid var(--ink);border-radius:1.1rem;background:var(--ink);padding:.55rem}
-.panel .screen img{width:100%;margin:0;border-radius:.55rem;animation:none}
+/* a drawn browser window: thin line, white bar, and a second sheet behind it in a deeper tint of the panel */
+.screen{grid-area:2/1;position:relative;width:min(78vw,103svh);margin-bottom:6svh;border:2.5px solid var(--ink);border-radius:.9rem;background:var(--paper);padding-top:2.1rem}
+.screen::before{content:"";position:absolute;z-index:-1;inset:.9rem -1rem -1rem .9rem;border:2.5px solid var(--ink);border-radius:.9rem;background:color-mix(in srgb,var(--c) 45%,var(--orange))}
+.screen::after{content:"";position:absolute;top:0;right:0;left:0;height:2.1rem;border-bottom:2.5px solid var(--ink);border-radius:.75rem .75rem 0 0;background:radial-gradient(circle at 1.2rem 50%,var(--orange) .3rem,#0000 .34rem),radial-gradient(circle at 2.200rem 50%,#f9c7a3 .3rem,#0000 .34rem),radial-gradient(circle at 3.200rem 50%,#c6cad1 .3rem,#0000 .34rem),var(--paper)}
+.panel{isolation:isolate}
+.panel .screen img{display:block;width:100%;margin:0;border-radius:0 0 .72rem .72rem;animation:none}
 
 .acc details,.acc details:last-child{border-color:#1615142e;border-width:1px}
 .acc summary{justify-content:flex-start;font-weight:500;font-size:clamp(1.25rem,2.1vw,1.8rem)}
@@ -338,8 +337,6 @@ footer{border-top:1px solid #1615142e}
 .c-list a{border-width:1.5px;border-radius:.7rem;background:#fff;font-weight:500}.c-list a:hover{color:#fff}
 .c-list strong{color:var(--ink);font-weight:600}
 .explain{background:var(--paper);color:var(--ink)}
-.topics button{font-size:calc(clamp(1.75rem,3.3vw,3.1rem)*var(--z));line-height:1.5;font-variation-settings:normal;color:var(--ink);border-radius:.4rem;padding:.02em .22em}
-.topics button[aria-pressed=true]{background:var(--orange);color:var(--ink)}
 .question{background:var(--paper);border-top:3px solid var(--ink);font-weight:500}
 .research{background:#eff1f4;color:var(--ink)}
 .research h2{color:var(--ink)}
@@ -419,7 +416,34 @@ footer{border-top:1px solid #1615142e}
 @media (max-height:520px) and (orientation:landscape){
   .panel{--h:100svh;min-height:0;align-content:end;gap:0}
   .panel h3,.panel.mid h3,.panel.long h3{font-size:13svh;line-height:1.5;padding-top:0}
-  .screen{width:min(80vw,104svh);margin-bottom:4svh;padding:.35rem;border-width:3px}
+  .screen{width:min(76vw,92svh);margin-bottom:6svh;padding-top:1.3rem}
+  .screen::before{inset:.5rem -.6rem -.6rem .5rem}.screen::after{height:1.3rem;background-size:auto}
   .question{min-height:0;font-size:1.1rem;padding-block:.6rem}
 }
 @media (max-height:520px) and (orientation:landscape){#menu button{margin-bottom:0}#menu a{font-size:1.7rem;line-height:1.5}}
+
+/* ---------- content round: detailed service, grouped topics ---------- */
+.degree span{display:inline-block}
+.acc .more{color:var(--soft);padding-inline-start:4.2rem;padding-bottom:1.6rem;max-width:62ch}
+.acc .more p{padding:0;max-width:none}
+.acc .more ul{list-style:none;margin:.9rem 0;display:grid;gap:.6rem}
+.acc .more li{position:relative;padding-inline-start:1.3rem;line-height:1.8}
+.acc .more li::before{content:"";position:absolute;right:0;top:.72em;width:.55rem;height:.55rem;border-radius:.15rem;background:var(--orange)}
+.acc .more strong{color:var(--ink);font-weight:600}
+.topics{display:grid;grid-template-columns:1fr 1fr;gap:3rem clamp(2rem,6vw,6rem);margin-top:2.8rem}
+.t-group h3{display:flex;align-items:center;gap:.8rem;font-size:1.3rem;font-weight:600}
+.t-group .ico{width:2.6rem;height:2.6rem;padding:.6rem}
+.t-list{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem}
+.topics button{font:inherit;font-size:1.05rem;font-weight:500;line-height:1.5;color:var(--ink);background:var(--paper);border:1.5px solid var(--ink);border-radius:.8rem;padding:.4rem 1rem;cursor:pointer;transition:background .2s}
+.topics button:hover{background:var(--peach)}
+.topics button[aria-pressed=true]{background:var(--orange);color:var(--ink)}
+.build{font-size:clamp(1.25rem,2.3vw,2rem);line-height:1.75;max-width:38em}
+@media (max-width:860px){
+  .acc .more{padding-inline-start:0}
+  .topics{grid-template-columns:minmax(0,1fr);gap:2.2rem;margin-top:2rem}
+  .screen{padding-top:1.5rem}.screen::after{height:1.5rem}
+  .screen::before{inset:.6rem -.55rem -.55rem .6rem}
+}
+@media (max-width:860px) and (orientation:portrait){.degree span{display:block}.degree{line-height:1.5}}
+@media (min-width:861px){.question{font-size:clamp(1.3rem,2.1vw,1.9rem)}}
+@media (max-height:520px) and (orientation:landscape){.intro h1{font-size:min(3.3vw,7.6svh);line-height:1.4}.degree{font-size:.85rem;line-height:1.45}.intro-links{margin-top:.6rem}.intro-links .btn{padding-block:.4rem}}
