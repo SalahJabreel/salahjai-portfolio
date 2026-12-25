@@ -85,14 +85,14 @@ const compose = b => {
 $$('.ask button').forEach(b => b.addEventListener('click', () => compose(b)));
 compose($('.ask button'));
 
-/* ---------- hero: the name thins out near the pointer (the photo is never touched) ---------- */
+/* ---------- hero: the headline thins out near the pointer (the photo is never touched) ---------- */
 if (matchMedia('(pointer: fine) and (prefers-reduced-motion: no-preference)').matches) {
-  const parts = $$('.name-back > span, .name-front');
-  $('.hero').addEventListener('pointermove', e => parts.forEach(p => {
+  const parts = $$('.intro h1 span');
+  $('.intro').addEventListener('pointermove', e => parts.forEach(p => {
     const r = p.getBoundingClientRect(), dx = Math.max(r.left - e.clientX, 0, e.clientX - r.right), dy = Math.max(r.top - e.clientY, 0, e.clientY - r.bottom);
-    p.style.fontWeight = Math.round(250 + Math.min(1, Math.hypot(dx, dy) / (innerWidth * .28)) * 450);
+    p.style.fontWeight = Math.round(330 + Math.min(1, Math.hypot(dx, dy) / (innerWidth * .28)) * 370);
   }), { passive: true });
-  $('.hero').addEventListener('pointerleave', () => parts.forEach(p => (p.style.fontWeight = '')));
+  $('.intro').addEventListener('pointerleave', () => parts.forEach(p => (p.style.fontWeight = '')));
 }
 
 /* ---------- case study: the picture follows the step you are reading ---------- */
