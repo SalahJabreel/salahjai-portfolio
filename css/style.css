@@ -290,15 +290,17 @@ footer{border-top:1px solid #1615142e}
 /* the sleeves are cut square in the photo's last 18%, so that part sits below the line */
 .pic{--w:min(48vw,121cqh);position:relative;width:var(--w);aspect-ratio:1;flex:none;translate:0 17.5%}
 .pic img{width:100%;height:100%}
-.d-lib,.d-lamp,.d-pot,.d-laptop,.d-kit{position:absolute}
+.d-lib,.d-lamp,.d-pot,.d-laptop,.d-mug,.d-phones,.d-duck{position:absolute}
 .d-lib{left:11%;width:min(13.5vw,24svh);bottom:42%}
 /* hangs in the gap between the name and the first menu link, at every width */
 .d-lamp{right:max(25%,var(--pad) + 14.5rem);top:0;width:min(8vw,15svh)}
-/* laptop, drawing tools and plant stand on the line */
-.d-laptop{left:9%;bottom:0;width:min(13vw,24svh)}
-.d-kit{right:14.5%;bottom:0;width:min(10vw,18svh)}
-.d-pot{right:5%;bottom:0;width:min(7.5vw,14svh)}
-.doodle .w{fill:var(--paper)}.doodle .mark{stroke:var(--orange);stroke-width:5}
+/* on the line: a laptop opened towards him, coffee, headphones, a debugging duck on a notebook, the plant */
+.d-mug{left:4.5%;bottom:0;width:min(4.6vw,8.5svh)}
+.d-laptop{left:10.5%;bottom:0;width:min(15vw,28svh)}
+.d-phones{right:19%;bottom:0;width:min(5.4vw,10svh)}
+.d-duck{right:11.5%;bottom:0;width:min(6.2vw,11.5svh)}
+.d-pot{right:4%;bottom:0;width:min(6.6vw,12.5svh)}
+.doodle .w{fill:var(--paper)}.doodle .g1{fill:#eff1f4}.doodle .g2{fill:#c6cad1}.doodle .eye{stroke-width:7}
 .swing{transform-origin:60px 0;animation:swing 4.5s ease-in-out infinite}
 @keyframes swing{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
 .intro h1{font-weight:700;font-size:min(3.25vw,6.4svh);line-height:1.5;margin-top:min(1.3rem,2.2svh)}
@@ -368,9 +370,10 @@ footer{border-top:1px solid #1615142e}
   .d-pot{display:none}
   .d-lib{left:4%;width:min(20%,11svh);bottom:47%}
   .d-lamp{right:5%;width:min(17%,10svh);top:4.3rem}
-  .d-laptop{left:3%;width:min(25%,13svh)}
-  .d-kit{right:3%;width:min(22%,11.5svh)}
-  .d-laptop,.d-kit{stroke-width:4.5}
+  .d-phones{display:none}
+  .d-laptop{left:2%;width:min(30%,15.5svh)}
+  .d-mug{right:3%;left:auto;width:min(11%,5.6svh)}
+  .d-duck{right:15%;width:min(15%,7.6svh)}
   .intro h1{font-size:min(8vw,5.2svh);line-height:1.42;margin-top:min(1rem,1.8svh)}
   .intro h1 span{display:block}
   .roles{font-size:min(1.08rem,2.9svh,4.4vw)}
@@ -384,7 +387,7 @@ footer{border-top:1px solid #1615142e}
   .intro-pic{grid-area:p;padding-top:1rem}.pic{--w:min(118cqw,121cqh)}
   .intro h1{grid-area:h;align-self:end;font-size:min(3.6vw,8.6svh)}.intro h1 span{display:block}
   .intro-who{grid-area:r}.intro-links{grid-area:l;align-self:start}
-  .d-lib,.d-lamp,.d-pot,.d-laptop,.d-kit{display:none}
+  .d-lib,.d-lamp,.d-pot,.d-laptop,.d-mug,.d-phones,.d-duck{display:none}
 }
 @media (max-width:860px){.steps li>img{border:3px solid var(--ink);border-radius:.9rem}}
 @media (prefers-reduced-motion:reduce){.swing,.steam,.dash,.trail{animation:none!important}}
