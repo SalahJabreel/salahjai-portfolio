@@ -395,10 +395,13 @@ footer{border-top:1px solid #1615142e}
 /* one-year bars are narrow: centre the year */
 @media (min-width:861px){.gantt li[style*="n:1"] .bar b{inset-inline:0;justify-content:center}}
 @media (max-width:860px){.gantt li[style*="n:2"] .bar b{right:calc(100% + .5rem);color:var(--ink)}}
-/* 2027 has not happened yet: an empty, dashed place that leads to the contact section */
-.gantt .k-n .bar{background:var(--paper);border:2px dashed var(--orange);color:var(--ink)}
-.legend .k-n::before{background:none;border:2px dashed var(--orange)}
-.gantt .k-n a{color:var(--ink);font-weight:600;text-decoration-color:var(--orange);text-decoration-thickness:2px;text-underline-offset:.35em}
+/* 2027: the four paths (study, teaching, research, freelance) run on together and past the edge */
+.gantt .k-n .bar{border-radius:0;background:linear-gradient(var(--ink) 0 7px,#0000 0 11.5px,var(--orange) 0 18.5px,#0000 0 23px,#f9c7a3 0 30px,#0000 0 34.500px,#c6cad1 0 41.5px,#0000 0)}
+.gantt .k-n .bar::after{content:"";position:absolute;top:0;right:calc(100% + 3px);width:7rem;height:100%;
+  background:radial-gradient(circle at 50% 3.5px,var(--ink) 3px,#0000 3.6px),radial-gradient(circle at 50% 15px,var(--orange) 3px,#0000 3.6px),radial-gradient(circle at 50% 26.5px,#f9c7a3 3px,#0000 3.6px),radial-gradient(circle at 50% 38px,#c6cad1 3px,#0000 3.6px);background-size:14px 100%;background-position:100% 0;
+  -webkit-mask:linear-gradient(to left,#000,#0000);mask:linear-gradient(to left,#000,#0000)}
+.gantt li.k-n[style] .bar b{left:calc(100% + .7rem);right:auto;color:var(--ink)}
+.journey{overflow-x:clip}
 @media (max-width:860px){.axis span:nth-child(6){visibility:hidden}}
 /* everything on the desk touches the line */
 .d-mug,.d-laptop,.d-phones,.d-robot,.d-pot{margin-bottom:-2px}
