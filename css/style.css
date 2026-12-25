@@ -49,7 +49,6 @@ h2{font-size:clamp(3.4rem,9vw,8.5rem);text-wrap:balance}
 #sentence .w{cursor:default;padding:.04em .14em;margin-inline:-.14em;transition:background .25s,color .25s;background:color-mix(in srgb,var(--c,var(--blue)) calc(var(--a,0)*100%),transparent)}
 #sentence .w.on{background:var(--blue);color:var(--white)}
 #sentence .w.hi{color:var(--white)}
-.note{max-width:34rem;margin-top:2.5rem}
 
 /* ---------- research: one compact band ---------- */
 .research{background:var(--ink);color:var(--white);padding-block:clamp(3.5rem,8vh,5rem)}
@@ -244,7 +243,6 @@ h2::after{content:"";display:block;width:1.5em;height:.2em;margin-top:.06em;back
 #sentence{font-weight:500}
 #sentence .w{border-radius:.35rem}
 #sentence .w.on{background:var(--ink);color:#fff}#sentence .w.hi{color:var(--ink)}
-.note{color:var(--soft)}
 
 .panel{color:var(--ink)}
 .panel h3{font-size:min(9.5vw,15svh);line-height:1.5;padding-top:1.2svh}
@@ -302,7 +300,11 @@ footer{border-top:1px solid #1615142e}
 .intro h1 span{display:inline-block;white-space:nowrap;transition:font-weight .5s}
 .js .intro h1 span{animation:focus 1.1s both cubic-bezier(.2,.7,.2,1)}
 .js .intro h1 span:nth-child(2){animation-delay:.2s}.js .intro h1 span:nth-child(3){animation-delay:.4s}
-.intro>p{font-size:clamp(1rem,1.4vw,1.3rem);line-height:1.7;color:var(--soft)}
+.intro-who{margin-top:min(.7rem,1.2svh)}
+.roles{display:flex;justify-content:center;align-items:center;gap:.4em;white-space:nowrap;font-weight:600;font-size:clamp(1.1rem,1.55vw,1.45rem);line-height:1.6}
+.roles span{border-radius:.35em;padding:.02em .6em;background:var(--orange)}
+.roles span:nth-child(2){background:#fbe0cd}.roles span:nth-child(3){background:var(--ink);color:#fff}
+.degree{color:var(--soft);font-size:clamp(.95rem,1.2vw,1.1rem);line-height:1.6;margin-top:min(.4rem,.7svh)}
 .intro-links{display:flex;gap:.8rem;margin-top:min(1.2rem,2.2svh)}
 .intro-links .btn{white-space:nowrap}
 
@@ -310,7 +312,6 @@ footer{border-top:1px solid #1615142e}
 .about{padding-block:clamp(5rem,14vh,8rem)}
 .about-grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);align-items:center;gap:clamp(2rem,5vw,5rem)}
 #sentence{font-size:clamp(1.35rem,2.55vw,2.4rem);line-height:2}
-.note{margin-top:1.6rem;font-size:1rem}
 .d-net{width:100%}
 
 /* ---------- the other sections in the same identity ---------- */
@@ -352,7 +353,6 @@ footer{border-top:1px solid #1615142e}
   .about{padding-block:4.5rem}
   .about-grid{grid-template-columns:minmax(0,1fr);gap:2.2rem}
   #sentence{font-size:clamp(1.25rem,5.6vw,1.7rem);line-height:1.95}
-  .note{margin-top:1.1rem;font-size:.95rem}
   .d-net{width:min(17rem,70%);margin-inline:auto}
 }
 @media (max-width:860px) and (orientation:portrait){
@@ -365,7 +365,8 @@ footer{border-top:1px solid #1615142e}
   .d-lamp{right:5%;width:min(17%,10svh);top:4.3rem}
   .intro h1{font-size:min(8vw,5.2svh);line-height:1.42;margin-top:min(1rem,1.8svh)}
   .intro h1 span{display:block}
-  .intro>p{font-size:min(1.02rem,2.9svh);margin-top:.2rem}
+  .roles{font-size:min(1.08rem,2.9svh,4.4vw)}
+  .degree{font-size:min(.95rem,2.6svh)}
   /* the floating WhatsApp icon takes the free place at the end of this row */
   .intro-links{justify-self:stretch;gap:.6rem;margin-top:min(1.1rem,2svh);padding-right:var(--pad);padding-left:5.2rem}
   .intro-links .btn{flex:1;padding:.6rem .2rem;font-size:min(1.0625rem,4.4vw)}
@@ -373,8 +374,8 @@ footer{border-top:1px solid #1615142e}
 @media (max-height:520px) and (orientation:landscape){
   .intro{grid-template:"h p" 1.4fr "r p" auto "l p" 1fr/1.15fr 1fr;padding-bottom:0}
   .intro-pic{grid-area:p;padding-top:1rem}.pic{--w:min(118cqw,121cqh)}
-  .intro h1{grid-area:h;align-self:end;font-size:min(4.2vw,11svh)}.intro h1 span{display:block}
-  .intro>p{grid-area:r}.intro-links{grid-area:l;align-self:start}
+  .intro h1{grid-area:h;align-self:end;font-size:min(3.6vw,8.6svh)}.intro h1 span{display:block}
+  .intro-who{grid-area:r}.intro-links{grid-area:l;align-self:start}
   .d-books,.d-lamp,.d-pot{display:none}
 }
 @media (max-width:860px){.steps li>img{border:3px solid var(--ink);border-radius:.9rem}}

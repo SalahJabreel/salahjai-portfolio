@@ -31,18 +31,12 @@ menu.addEventListener('click', e => { if (e.target.closest('a')) menu.hidePopove
   p.innerHTML = text.map((w, i) => `<span class="w" data-i="${i}">${w}</span>`).join(' ');
   const words = $$('.w', p), at = w => text.findIndex(t => t.startsWith(w));
   const links = {
-    'أبحث': { 'سؤال': .9, 'نفهم': .7, 'النموذج': .5 },
-    'سؤال': { 'كيف': .9, 'أبحث': .6, 'واحد': .5 },
-    'نفهم': { 'قرار': .95, 'النموذج': .8, 'واضحة': .55 },
-    'قرار': { 'النموذج': .95, 'نفهم': .75, 'كيف': .4 },
-    'النموذج': { 'قرار': .9, 'الذكاء': .7, 'ذكية': .6 },
-    'وأبني': { 'أنظمة': .95, 'ذكية': .6, 'عملاء': .55 },
-    'أنظمة': { 'ذكية': .9, 'يستخدمها': .75, 'النموذج': .5 },
-    'يستخدمها': { 'عملاء': .95, 'أنظمة': .8 },
-    'عملاء': { 'حقيقيون': .95, 'يستخدمها': .7, 'الناس': .5 },
-    'وأدرّب': { 'الناس': .95, 'الذكاء': .75, 'واضحة': .6 },
-    'الذكاء': { 'الاصطناعي': .95, 'ذكية': .65, 'النموذج': .7 },
-    'واضحة': { 'بلغة': .95, 'نفهم': .7, 'وأدرّب': .45 },
+    'عملك': { 'نظام': .95, 'موقع': .95, 'تدريب': .95 },
+    'نظام': { 'ذكي': .95, 'عملك': .6 },
+    'موقع': { 'يعرّف': .95, 'عملك': .6 },
+    'تدريب': { 'لفريقك': .95, 'عملك': .6 },
+    'أريك': { 'يفيدك': .95, 'منها': .5 },
+    'نبدأ': { 'بالأهم': .95, 'عملك': .6 },
   };
   const find = i => { const k = Object.keys(links).find(k => text[i].startsWith(k)); return k && links[k]; };
   function show(i) {
@@ -65,7 +59,7 @@ menu.addEventListener('click', e => { if (e.target.closest('a')) menu.hidePopove
     }
   }
   const tour = Object.keys(links).map(at).filter(i => i >= 0);
-  let step = 2, held = false, visible = false;
+  let step = 0, held = false, visible = false;
   const pick = e => { const w = e.target.closest('.w'); if (w) { held = true; show(+w.dataset.i); } };
   p.addEventListener('pointerover', pick); p.addEventListener('pointerdown', pick);
   p.addEventListener('pointerleave', () => { held = false; });
