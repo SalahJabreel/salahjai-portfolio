@@ -289,16 +289,6 @@ footer{border-top:1px solid #1615142e}
 /* the sleeves are cut square in the photo's last 18%, so that part sits below the line */
 .pic{--w:min(48vw,121cqh);position:relative;width:var(--w);aspect-ratio:1;flex:none;translate:0 17.5%}
 .pic img{width:100%;height:100%}
-.d-lib,.d-lamp,.d-pot,.d-laptop,.d-mug,.d-phones,.d-robot{position:absolute}
-.d-lib{left:11%;width:min(13.5vw,24svh);bottom:42%}
-/* hangs in the gap between the name and the first menu link, at every width */
-.d-lamp{right:max(25%,var(--pad) + 14.5rem);top:0;width:min(8vw,15svh)}
-/* on the line: a laptop opened towards him, coffee, headphones, a small robot, the plant */
-.d-mug{left:4.5%;bottom:0;width:min(4.6vw,8.5svh)}
-.d-laptop{left:10.5%;bottom:0;width:min(15vw,28svh)}
-.d-phones{right:19%;bottom:0;width:min(5.4vw,10svh)}
-.d-robot{right:12%;bottom:0;width:min(5.4vw,10svh)}
-.d-pot{right:4%;bottom:0;width:min(6.6vw,12.5svh)}
 .doodle .w{fill:var(--paper)}.doodle .g1{fill:#eff1f4}.doodle .g2{fill:#c6cad1}.doodle .eye{stroke-width:7}
 .swing{transform-origin:60px 0;animation:swing 4.5s ease-in-out infinite}
 @keyframes swing{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
@@ -364,13 +354,6 @@ footer{border-top:1px solid #1615142e}
   .intro{padding-bottom:1.4rem}
   .intro-pic{padding-top:4.2rem}
   .pic{--w:min(118cqw,121cqh);translate:0 max(0px,var(--w) - 100cqh)}
-  .d-pot{display:none}
-  .d-lib{left:4%;width:min(20%,11svh);bottom:47%}
-  .d-lamp{right:5%;width:min(17%,10svh);top:4.3rem}
-  .d-phones{display:none}
-  .d-laptop{left:2%;width:min(30%,15.5svh)}
-  .d-mug{right:3%;left:auto;width:min(11%,5.6svh)}
-  .d-robot{right:16%;width:min(13%,6.8svh)}
   .intro h1{font-size:min(8vw,5.2svh);line-height:1.42;margin-top:min(1rem,1.8svh)}
   .intro h1 span{display:block}
   .roles{font-size:min(1.08rem,2.9svh,4.4vw)}
@@ -384,7 +367,6 @@ footer{border-top:1px solid #1615142e}
   .intro-pic{grid-area:p;padding-top:1rem}.pic{--w:min(118cqw,121cqh)}
   .intro h1{grid-area:h;align-self:end;font-size:min(3.6vw,8.6svh)}.intro h1 span{display:block}
   .intro-who{grid-area:r}.intro-links{grid-area:l;align-self:start}
-  .d-lib,.d-lamp,.d-pot,.d-laptop,.d-mug,.d-phones,.d-robot{display:none}
 }
 @media (max-width:860px){.steps li>img{border:3px solid var(--ink);border-radius:.9rem}}
 @media (prefers-reduced-motion:reduce){.swing,.steam,.dash,.trail{animation:none!important}}
@@ -400,8 +382,6 @@ footer{border-top:1px solid #1615142e}
 .gantt li.k-n[style] .bar b{left:calc(100% + .7rem);right:auto;color:var(--ink)}
 .journey{overflow-x:clip}
 @media (max-width:860px){.axis span:nth-child(6){visibility:hidden}}
-/* everything on the desk touches the line */
-.d-mug,.d-laptop,.d-phones,.d-robot,.d-pot{margin-bottom:-2px}
 
 /* ---------- fit: small phones, tablets and phones held sideways ---------- */
 @media (max-width:360px){.social{gap:.45rem}.social a{width:2.9rem;height:2.9rem}}
@@ -464,6 +444,193 @@ footer{border-top:1px solid #1615142e}
   #menu a{font-size:1.45rem}
 }
 .topics{margin-bottom:2rem}
-@media (max-height:600px) and (orientation:portrait){.d-lib{display:none}}
-/* no free gap for the lamp between the name and the menu at these widths */
-@media (min-width:861px) and (max-width:980px){.d-lamp{display:none}}
+
+/* ---------- hero wall: windows of a working day open and close behind him, never behind his head ---------- */
+.wall{position:absolute;inset:0}
+.win{--ln:#c9ab98;--hi:#e9b99a;--tx:#7d6f66;position:absolute;display:flex;flex-direction:column;overflow:hidden;container-type:size;background:#fffaf6;border:1.5px solid var(--ln);border-radius:.65rem;color:var(--tx);font-size:clamp(11px,5.2cqh,13px);line-height:1.5;opacity:0;transform:translateY(16px) scale(.96);transition:opacity .45s,transform .5s cubic-bezier(.2,.7,.2,1),border-color .6s,color .6s,background .6s}
+.win.on{opacity:1;transform:none}
+.win.off{opacity:0;transform:translateY(-16px) scale(.97)}
+.win.live{--ln:var(--ink);--hi:var(--orange);--tx:var(--ink);background:var(--paper)}
+.win *{transition:background-color .6s,border-color .6s,color .6s}
+.win .bar{display:flex;align-items:center;gap:.3rem;flex:none;height:1.55rem;padding-inline:.5rem;border:0;border-bottom:1.5px solid var(--ln);border-radius:0;background:none;color:inherit;font-weight:500;white-space:nowrap}
+.win .bar i{width:.42rem;height:.42rem;border-radius:50%;background:var(--hi)}.win .bar i+i{background:#f3d3bd}.win .bar i+i+i{background:#d9d6d3}
+.win .bar span{margin-inline-start:.35rem;font-size:12px}
+.win .in{flex:1;min-height:0;padding:.55rem .65rem;overflow:hidden}
+@keyframes step{from{opacity:0;transform:translateY(5px)}}
+/* meeting */
+.w-meet .in{display:grid;grid-template-columns:repeat(var(--n,3),1fr);gap:.35rem;padding:.45rem}
+.w-meet .in b{display:grid;place-items:end center;min-height:0;overflow:hidden;border-radius:.35rem;background:#f4ebe4;border:2px solid transparent}
+.w-meet .in b svg{height:82%;width:auto;fill:#d8c4b6}
+/* tasks, chat */
+.w-tasks .in{display:grid;align-content:start;gap:.42rem}
+.w-tasks p{display:flex;align-items:center;gap:.5rem;white-space:nowrap}
+.w-tasks u{flex:none;width:.85rem;height:.85rem;border:1.5px solid var(--ln);border-radius:.2rem;position:relative}
+.w-chat .in{display:flex;flex-direction:column;gap:.4rem}
+.w-chat p{max-width:88%;padding:.2rem .6rem;border-radius:.6rem;background:#f4ebe4}
+.w-chat p:nth-child(even){align-self:flex-end;background:color-mix(in srgb,var(--hi) 28%,#fff)}
+/* calendar, board, timer */
+.w-cal .in{display:grid;grid-template-columns:repeat(7,1fr);gap:.22rem}
+.w-cal .in b{border-radius:.2rem;background:#f4ebe4}.w-cal .in b[style]{background:var(--hi)}
+.w-board .in{display:grid;grid-template-columns:repeat(3,1fr);gap:.4rem}
+.w-board .in div{display:grid;align-content:start;gap:.3rem;padding:.3rem;border-radius:.35rem;background:#f8f0ea}
+.w-board .in b{height:1.1rem;border-radius:.22rem;background:#fff;border:1.5px solid var(--ln)}.w-board .in b.o{background:var(--hi)}
+.w-time .in{display:grid;place-items:center;padding:.3rem}
+.w-time svg{height:100%;width:100%;min-height:0;fill:none;stroke-width:7;stroke:#f1e3d8}
+.w-time circle+circle{stroke:var(--hi);stroke-linecap:round;stroke-dasharray:264;stroke-dashoffset:80;transform:rotate(-90deg);transform-origin:50px 50px}
+.w-time text{fill:var(--tx);stroke:none;font:600 20px var(--display);text-anchor:middle}
+/* code, terminal */
+.w-code .tab{padding:.05rem .5rem;font:11px/1.9 ui-monospace,Consolas,monospace;border-radius:.3rem .3rem 0 0}
+.w-code .tab.a{background:#f8ebe1}
+.w-code .in,.w-term .in{direction:ltr;text-align:left;font:11.5px/1.75 ui-monospace,Consolas,monospace;white-space:pre}
+.w-code .in div,.w-term .in div{overflow:hidden}
+.w-code em{font-style:normal;color:var(--hi)}.w-code q{quotes:none;color:#a58a78}
+.w-term,.w-term.live{background:#3d3835;color:#e9dfd8;--tx:#e9dfd8}.w-term.live{background:var(--ink)}
+.w-term .bar{border-color:#0003}.w-term em{font-style:normal;color:#f9a56f}
+/* project, charts */
+.w-bars .in{display:flex;align-items:flex-end;gap:.4rem;direction:ltr}
+.w-bars .in b{flex:1;height:var(--h);border-radius:.2rem .2rem 0 0;background:#eadbd0;transform-origin:bottom}.w-bars .in b:last-child{background:var(--hi)}
+.w-line svg{width:100%;height:100%;fill:none;stroke:var(--hi);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.w-line path+path{stroke:#eadbd0;stroke-width:1.5}
+@media (prefers-reduced-motion:reduce){.win,.win *{animation:none!important;transition:none!important}}
+
+/* ---------- life inside the windows: every kind tells a small looping story ---------- */
+.win s{text-decoration:none}
+.win{cursor:default}.win.held{z-index:3;transform:scale(1.045);box-shadow:0 .5rem 1.4rem #1615141f}
+.rest .win *{animation-play-state:paused!important}
+.ptr{position:absolute;z-index:2;width:1rem;height:1.2rem;fill:var(--ink);stroke:#fff;stroke-width:1.5;pointer-events:none}
+.win .in{position:relative}
+/* meeting: people nod, the speaker is framed and his voice moves */
+.w-meet .in b{position:relative}
+.w-meet .in b svg{animation:nod 3.4s calc(var(--i)*-.7s) ease-in-out infinite}
+@keyframes nod{50%{transform:translateY(5%) rotate(2deg)}}
+.w-meet .in b{animation:talk calc(var(--all)*1.3s) calc(var(--i)*1.3s) infinite}
+.w-meet .in b s{position:absolute;inset:auto auto .25rem .3rem;display:flex;gap:2px;align-items:flex-end;height:.75rem;opacity:0;animation:voice calc(var(--all)*1.3s) calc(var(--i)*1.3s) infinite}
+.w-meet .in b s u{width:3px;height:100%;border-radius:2px;background:var(--orange);transform-origin:bottom;animation:eq .5s ease-in-out infinite alternate}.w-meet .in b s u:nth-child(2){animation-delay:-.2s}.w-meet .in b s u:nth-child(3){animation-delay:-.35s}
+@keyframes talk{0%,15%{border-color:var(--hi)}17%,100%{border-color:transparent}}
+@keyframes voice{0%,15%{opacity:1}17%,100%{opacity:0}}
+@keyframes eq{from{transform:scaleY(.25)}}
+/* tasks: the pointer goes down the list and ticks each one */
+.w-tasks p span{position:relative}
+.w-tasks p span::after{content:"";position:absolute;inset:52% 0 auto;height:1.5px;background:currentColor;transform-origin:right;animation:strike 8s calc(var(--i)*1.2s + .55s) both infinite}
+.w-tasks u::after{content:"";position:absolute;inset:.1rem;border-radius:.08rem;background:var(--hi);animation:tickb 8s calc(var(--i)*1.2s + .5s) both infinite}
+@keyframes tickb{0%{transform:scale(0)}4%,22%{transform:scale(1.25)}25%,78%{transform:scale(1)}84%,100%{transform:scale(0)}}
+@keyframes strike{0%{transform:scaleX(0)}5%,78%{transform:scaleX(1)}84%,100%{transform:scaleX(0)}}
+.w-tasks .ptr{right:.9rem;top:.9rem;animation:down 8s infinite both}
+@keyframes down{0%,5%{transform:translateY(0)}10%{transform:translateY(0) scale(.85)}18%,22%{transform:translateY(1.9em)}33%,37%{transform:translateY(3.8em)}48%,52%{transform:translateY(5.700em)}63%,75%{transform:translateY(7.6em)}90%,100%{transform:none}}
+/* calendar: dates drop in, one is moved to a better day */
+.w-cal .in b.e{background:var(--hi);animation:drop 7s calc(var(--i)*.22s) both infinite}
+@keyframes drop{0%{transform:scale(0)}6%{transform:scale(1.15)}9%,90%{transform:none}96%,100%{transform:scale(0)}}
+.w-cal .in b.go{position:relative;z-index:1;animation:move 7s both infinite}
+@keyframes move{0%{transform:scale(0)}8%,38%{transform:none}44%{transform:translate(0,-10%) scale(1.15)}56%{transform:translate(-206%,112%) scale(1.15)}62%,90%{transform:translate(-206%,112%)}97%,100%{transform:translate(-206%,112%) scale(0)}}
+/* board: a card travels from column to column */
+.w-board .in b.go{position:relative;z-index:1;background:var(--hi);animation:travel 7s infinite cubic-bezier(.6,0,.3,1)}
+@keyframes travel{0%,14%{transform:none}19%{transform:translateY(-3px) rotate(-2deg)}36%{transform:translate(calc(-100% - 1rem),130%) rotate(-2deg)}40%,54%{transform:translate(calc(-100% - 1rem),130%)}59%{transform:translate(calc(-100% - 1rem),110%) rotate(-2deg)}76%{transform:translate(calc(-200% - 2rem),260%) rotate(-2deg)}80%,95%{transform:translate(calc(-200% - 2rem),260%);opacity:1}98%{transform:translate(calc(-200% - 2rem),260%);opacity:0}99%{transform:none;opacity:0}}
+/* chat: dots first, then the words */
+.w-chat p{position:relative;animation:say 9s calc(var(--i)*1.7s) both infinite}
+@keyframes say{0%{opacity:0;transform:translateY(8px) scale(.9)}4%,82%{opacity:1;transform:none}88%,100%{opacity:0}}
+.w-chat p span{animation:words 9s calc(var(--i)*1.7s) both infinite}.w-chat p s{position:absolute;inset:0;display:flex;gap:4px;align-items:center;justify-content:center;animation:dots 9s calc(var(--i)*1.7s) both infinite}
+@keyframes words{0%,9%{opacity:0}12%,100%{opacity:1}}@keyframes dots{0%,9%{opacity:1}12%,100%{opacity:0}}
+.w-chat p s u{width:5px;height:5px;border-radius:50%;background:currentColor;animation:hop .7s infinite alternate}.w-chat p s u:nth-child(2){animation-delay:.18s}.w-chat p s u:nth-child(3){animation-delay:.36s}@keyframes hop{to{transform:translateY(-4px);opacity:.4}}
+/* code and terminal: typed with a caret, then again */
+.w-code .in span,.w-term .in span{display:inline-block;vertical-align:top;overflow:hidden;border-inline-end:2px solid transparent;animation:type calc(var(--all)*.75s + 4s) calc(var(--i)*.75s + .3s) both infinite}
+@keyframes type{0%{max-width:0;border-color:transparent;animation-timing-function:steps(20)}.1%{max-width:0;border-color:var(--orange);animation-timing-function:steps(20)}7%{max-width:15rem;border-color:var(--orange)}8%,88%{max-width:15rem;border-color:transparent}92%{max-width:15rem;opacity:0}93%,100%{max-width:0;opacity:0}}
+.w-term .in s{display:block;width:9rem;height:.55rem;margin:.36rem 0;border-radius:.3rem;background:#ffffff2e;overflow:hidden}.w-term .in s u{display:block;height:100%;background:#f9a56f;transform-origin:left;animation:load 1.9s cubic-bezier(.5,0,.2,1) infinite}@keyframes load{from{transform:scaleX(0)}70%,100%{transform:none}}
+/* project: the page is built, scrolled, then clicked */
+.shot{position:relative;flex:1;min-height:0;overflow:hidden}
+.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.7;transition:opacity .6s;animation:build 1.5s .25s both cubic-bezier(.6,0,.2,1),scroll 7s 1.8s infinite ease-in-out}
+.win.live .shot img{opacity:1}
+@keyframes build{from{clip-path:inset(0 0 100%)}to{clip-path:inset(0)}}
+@keyframes scroll{0%,100%{object-position:50% 0}45%,70%{object-position:50% 100%}}
+.shot .ptr{left:70%;top:78%;animation:aim 7s 1.8s infinite both ease-in-out}
+@keyframes aim{0%{transform:translate(60%,60%);opacity:0}12%{opacity:1}30%,40%{transform:none}43%{transform:scale(.8)}47%,60%{transform:none}80%,100%{transform:translate(-300%,-160%);opacity:0}}
+.shot s{position:absolute;left:70%;top:78%;width:1.6rem;height:1.6rem;margin:-.8rem;border:2px solid var(--orange);border-radius:50%;opacity:0;animation:ring 7s 1.8s infinite}@keyframes ring{0%,42%{transform:scale(.2);opacity:0}44%{opacity:1}56%,100%{transform:scale(1.5);opacity:0}}
+/* numbers: bars breathe, the line is drawn with a dot leading it, the timer counts */
+.w-bars .in b{animation:grow .8s calc(var(--i)*.13s + .3s) both cubic-bezier(.2,.7,.2,1),breathe 3.2s calc(var(--i)*.35s + 1.6s) infinite ease-in-out}
+@keyframes grow{from{transform:scaleY(0)}}@keyframes breathe{50%{transform:scaleY(.72)}}
+.w-line path:first-child{stroke-dasharray:1;animation:draw2 5s .3s both infinite}@keyframes draw2{0%{stroke-dashoffset:1}45%,90%{stroke-dashoffset:0;opacity:1}98%,100%{stroke-dashoffset:0;opacity:0}}
+.w-line .in>s{position:absolute;width:.7rem;height:.7rem;margin:-.35rem;border-radius:50%;background:var(--hi);animation:lead 5s .3s both infinite}
+@keyframes lead{0%{left:4%;top:84%}8%{left:19%;top:68%}16%{left:36%;top:74%}25%{left:51%;top:47%}32%{left:66%;top:53%}45%,90%{left:95%;top:15%;opacity:1}98%,100%{left:95%;top:15%;opacity:0}}
+.w-time circle+circle{animation:tick 12s linear infinite}@keyframes tick{from{stroke-dashoffset:264}to{stroke-dashoffset:0}}
+.w-time svg{animation:pulse 1s infinite ease-in-out}@keyframes pulse{50%{transform:scale(.97)}}
+@media (prefers-reduced-motion:reduce){.win *{animation:none!important}.ptr,.shot s,.w-chat p s,.w-meet .in b s{display:none!important}.w-line path:first-child{stroke-dashoffset:0}}
+@media (max-width:860px),(max-height:520px){.ptr{width:.75rem;height:.9rem}.win.held{transform:none}}
+
+/* ---------- upright windows: content always fills the window exactly, nothing is cut ---------- */
+.win{font-size:clamp(11.500px,calc(var(--w0)*.062),15px)}
+.win .in{display:flex;flex-direction:column}
+.w-meet .in{display:grid;grid-template:repeat(var(--rows),minmax(0,1fr))/1fr 1fr;gap:.4rem;padding:.5rem}
+.w-meet .in b svg{height:78%;max-width:88%}
+.w-tasks .in{display:flex;justify-content:space-evenly;gap:0}
+.w-tasks .ptr{right:.95rem;top:calc(50%/var(--n) - .1rem);animation:down 9s infinite both}
+@keyframes down{0%,6%{top:calc(50%/var(--n))}8%{top:calc(50%/var(--n));transform:scale(.8)}20%{top:calc(150%/var(--n));transform:none}33%{top:calc(250%/var(--n))}46%,100%{top:calc((2*min(3,var(--n) - 1) + 1)*50%/var(--n))}}
+.w-tasks p:nth-of-type(n+5) u::after,.w-tasks p:nth-of-type(n+5) span::after{display:none}
+.w-tasks p b{height:.45rem;border-radius:.2rem;background:#eadbd0}
+.w-chat .in{justify-content:space-evenly;gap:0}
+.w-chat p{padding:.28rem .7rem;max-width:94%;align-self:flex-start}
+.w-chat p b{display:block;height:.42rem;margin:.15rem 0;border-radius:.2rem;background:#d9c5b7;animation:words 9s calc(var(--i)*1.7s) both infinite}
+.w-chat p{animation-duration:12s!important;animation-delay:calc(var(--i)*1.4s)!important}.w-chat p span,.w-chat p b,.w-chat p>s{animation-duration:12s!important;animation-delay:calc(var(--i)*1.4s)!important}
+.w-cal .in{display:grid;grid-template:repeat(var(--rows),minmax(0,1fr))/repeat(5,1fr);gap:.3rem}
+@keyframes move{0%{transform:scale(0)}8%,38%{transform:none}44%{transform:translate(0,-10%) scale(1.12)}56%{transform:translate(calc(-100% - .3rem),calc(100% + .3rem)) scale(1.12)}62%,90%{transform:translate(calc(-100% - .3rem),calc(100% + .3rem))}97%,100%{transform:translate(calc(-100% - .3rem),calc(100% + .3rem)) scale(0)}}
+.w-board .in{display:grid;grid-template-rows:minmax(0,1fr)}
+.w-board .in div{align-content:stretch;grid-auto-rows:minmax(0,1fr);grid-template-rows:repeat(4,minmax(0,1fr));gap:.4rem}
+.w-board .in b{height:auto}
+@keyframes travel{0%,14%{transform:none}19%{transform:translateY(-4px) rotate(-2deg)}36%{transform:translate(calc(-100% - 1rem),calc(100% + .4rem)) rotate(-2deg)}40%,54%{transform:translate(calc(-100% - 1rem),calc(100% + .4rem))}76%{transform:translate(calc(-200% - 2rem),0) rotate(-2deg)}80%,95%{transform:translate(calc(-200% - 2rem),0);opacity:1}98%{transform:translate(calc(-200% - 2rem),0);opacity:0}99%{transform:none;opacity:0}}
+.w-time .in{display:flex;justify-content:space-evenly;align-items:center;padding:.6rem}
+.w-time svg{width:min(100%,64cqh);height:auto;flex:none}
+.w-time .in div{display:flex;gap:.5rem}.w-time .in div b{width:.7rem;height:.7rem;border-radius:50%;background:#eadbd0}.w-time .in div b:first-child{background:var(--hi)}
+.w-code .in,.w-term .in{justify-content:space-evenly;font-size:clamp(11px,calc(var(--w0)*.058),14px);line-height:1.5}
+.win .in u[class^=c]{display:block;height:.36rem;border-radius:.2rem;background:#d9c5b7;transform-origin:left;animation:lay calc(var(--all)*.4s + 5s) calc(var(--i)*.4s + .3s) both infinite}
+.win .in u.c0{background:var(--hi)}.win .in u.c2{background:#a58a78}
+@keyframes lay{0%{transform:scaleX(0)}7%,88%{transform:none;opacity:1}93%,100%{transform:none;opacity:0}}
+.w-term .in s{width:86%}
+.win.phone{border-radius:clamp(.6rem,calc(var(--w0)*.075),1.3rem);border-width:2.5px;background:var(--ink)}
+.shot img{height:auto;object-fit:initial;animation:build 1.5s .25s both cubic-bezier(.6,0,.2,1)}
+.win.phone .shot img{height:100%}
+.rest-of{position:absolute;inset:calc(var(--w0)*.633) 0 0;display:grid;grid-template:minmax(0,1.3fr) minmax(0,.7fr)/repeat(6,1fr);gap:.45rem;padding:.55rem;background:#f7f5fd}
+.rest-of b{grid-column:span 2;border-radius:.35rem;background:#fff;border:1.5px solid #e3ddf5;animation:drop2 7s calc(1.4s + var(--k,0s)) both infinite}
+.rest-of b:nth-child(2){--k:.25s}.rest-of b:nth-child(3){--k:.5s}.rest-of b:nth-child(4){--k:.75s;grid-column:span 4;background:#e6defb}.rest-of b:nth-child(5){--k:1s;background:#8a63e8}
+@keyframes drop2{0%{opacity:0;transform:translateY(8px)}8%,90%{opacity:1;transform:none}98%,100%{opacity:0}}
+.w-line .in{gap:.6rem}.w-line .in>p{font-weight:700;font-size:1.6em;line-height:1.2;color:var(--tx)}
+.w-line .in>div{position:relative;flex:1;min-height:0}
+.w-line .in>div s{position:absolute;width:.7rem;height:.7rem;margin:-.35rem;border-radius:50%;background:var(--hi);animation:lead 5s .3s both infinite}
+.w-line ul{list-style:none;display:grid;gap:.4rem}.w-line li{height:.45rem;border-radius:.2rem;background:#eadbd0;transform-origin:right;animation:grow2 5s .8s both infinite}.w-line li:nth-child(2){width:72%;animation-delay:1s}.w-line li:nth-child(3){width:48%;animation-delay:1.2s}
+@keyframes grow2{0%{transform:scaleX(0)}14%,92%{transform:none}100%{transform:scaleX(0)}}
+.win.tiny .bar{height:1.05rem;padding-inline:.35rem}.win.tiny .bar i{width:.3rem;height:.3rem}.win.tiny .in{padding:.4rem}.win.tiny .ptr{width:.7rem;height:.85rem}
+@media (max-width:860px) and (orientation:portrait){.pic{--w:min(100cqw,121cqh)}}
+@media (max-height:520px) and (orientation:landscape){.pic{--w:min(100cqw,121cqh)}}
+@media (prefers-reduced-motion:reduce){.w-chat p>s{display:none!important}}
+.win.phone:not(.live){background:var(--paper);border-width:2px}.win.phone:not(.live) .shot img{opacity:.8}
+.w-bars .in{flex-direction:row;align-items:flex-end}
+.w-line .in>p{direction:ltr}
+.w-line path:first-child{stroke-dasharray:none;transform-box:view-box;animation:reveal 5s .3s both infinite}
+@keyframes reveal{0%{clip-path:inset(-10% 100% -10% 0)}8%{clip-path:inset(-10% 81% -10% 0)}16%{clip-path:inset(-10% 64% -10% 0)}25%{clip-path:inset(-10% 49% -10% 0)}32%{clip-path:inset(-10% 34% -10% 0)}45%,90%{clip-path:inset(-10% -5% -10% 0);opacity:1}98%,100%{clip-path:inset(-10% -5% -10% 0);opacity:0}}
+
+/* ---------- the client app window ---------- */
+.w-app{background:var(--paper)!important}
+.app{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:space-between;padding:1.1em 1em .7em;font-size:calc(var(--w0)*.062);line-height:1.45}
+.app p,.app small,.app b,.app span{white-space:nowrap}.app small{font-size:.82em;color:#7d6f66}
+.app header{display:flex;justify-content:space-between;align-items:center;font-size:1.12em}.app header b{font-weight:700}
+.app header i{width:1.7em;height:1.7em;border-radius:50%;background:#f4ebe4;box-shadow:inset 0 0 0 .5em #f4ebe4,inset 0 0 0 2em var(--hi)}
+.app section{display:flex;align-items:center;gap:.8em;border-radius:1em;padding:.9em}
+.app .lead{justify-content:space-between;gap:.4em;background:var(--hi);color:#161514;padding:1em}.app .lead p{font-weight:700;font-size:1.08em}.app .lead small{color:inherit}
+.app .lead svg{width:3em;flex:none;fill:none;stroke-width:6;stroke-linecap:round}
+.app .lead circle{stroke:#ffffff66}.app .lead circle+circle{stroke:#161514;stroke-dasharray:100;transform:rotate(-90deg);transform-origin:50% 50%;animation:prog 8s both infinite cubic-bezier(.4,0,.2,1)}
+.app .lead path{stroke:#161514;stroke-width:5;stroke-linejoin:round;stroke-dasharray:32;animation:okay 8s both infinite}
+@keyframes prog{0%{stroke-dashoffset:100}18%,24%{stroke-dashoffset:75}38%,44%{stroke-dashoffset:50}62%,94%{stroke-dashoffset:25}100%{stroke-dashoffset:100}}
+@keyframes okay{0%,60%{stroke-dashoffset:32;opacity:0}61%{opacity:1}68%,94%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+.app ol{list-style:none;display:grid;gap:.85em;position:relative}
+.app ol::before{content:"";position:absolute;right:.62em;top:.8em;bottom:.8em;width:.16em;background:#eadbd0}
+.app li{position:relative;display:flex;align-items:center;gap:.7em;font-weight:500}.app li small{margin-inline-start:auto;padding:.1em .6em;border-radius:.5em;background:#f4ebe4;font-weight:400}
+.app li u{position:relative;width:1.4em;height:1.4em;border-radius:50%;background:var(--paper);border:.16em solid #d9c5b7;flex:none}
+.app li u::after{content:"";position:absolute;inset:.16em;border-radius:50%;background:var(--hi);animation:stage 8s both infinite}
+.app li:nth-child(2) u::after{animation-name:stage2}.app li:nth-child(3) u::after{animation-name:stage3}.app li:nth-child(4) u::after{display:none}
+@keyframes stage{0%,8%{transform:scale(0)}14%{transform:scale(1.25)}18%,94%{transform:none}100%{transform:scale(0)}}
+@keyframes stage2{0%,28%{transform:scale(0)}34%{transform:scale(1.25)}38%,94%{transform:none}100%{transform:scale(0)}}
+@keyframes stage3{0%,48%{transform:scale(0)}54%{transform:scale(.55)}60%{transform:scale(.3)}66%{transform:scale(.6)}72%{transform:scale(.3)}78%,94%{transform:scale(.6)}100%{transform:scale(0)}}
+.app .meet{background:#f8f0ea}.app .meet b{display:grid;place-items:center;width:2.3em;height:2.3em;border-radius:.6em;background:var(--paper);font-weight:700}.app .meet p{font-weight:600}
+.app .go{text-align:center;padding:.6em;border-radius:.8em;background:#161514;color:#fff;font-weight:600;animation:press 8s both infinite}
+@keyframes press{0%,80%,88%,100%{transform:none}84%{transform:scale(.94)}}
+.app nav{display:flex;justify-content:space-around;padding-top:.6em;border-top:.1em solid #eadbd0}.app nav i{width:1.1em;height:1.1em;border-radius:.35em;background:#eadbd0}.app nav i:first-child{background:var(--hi)}
+.app.mini{font-size:calc(var(--w0)*.1);padding:.9em .8em}
+.app.mini header,.app.mini .lead div,.app.mini small,.app.mini .meet,.app.mini nav{display:none}
+.app.mini .lead{justify-content:center;padding:.6em}.app.mini .lead svg{width:4em}
