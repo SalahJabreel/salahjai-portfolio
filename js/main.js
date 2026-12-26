@@ -119,3 +119,7 @@ $$('.topics button').forEach(b => {
   const pick = () => { $$('.topics button').forEach(x => x.setAttribute('aria-pressed', x === b)); $('#question').textContent = b.dataset.q; };
   b.addEventListener('click', pick);
 });
+
+/* ---------- requests: each service opens WhatsApp with its name; project and consultation links pick their sentence ---------- */
+$$('.order').forEach(a => (a.href = 'https://wa.me/201211150340?text=' + encodeURIComponent(`مرحبًا صلاح، أريد خدمة «${a.dataset.service}». هذا ما أحتاجه: `)));
+$$('[data-ask]').forEach(a => a.addEventListener('click', () => $(`.ask [data-id="${a.dataset.ask}"]`).click()));
