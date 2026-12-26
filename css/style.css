@@ -456,15 +456,14 @@ footer{border-top:1px solid #1615142e}
 .order{margin-top:1.2rem;padding:.5rem 1.2rem;font-size:1rem}
 .unsure{padding:1.6rem 0 0!important;color:var(--ink)!important}
 .unsure a{display:inline-block;padding:.3rem 0}
-.unsure a,.see-work{color:var(--ink);font-weight:600;text-decoration:underline;text-decoration-color:var(--orange);text-decoration-thickness:2px;text-underline-offset:.4em}
-.intro{grid-template-rows:minmax(0,1fr) auto auto auto auto}
-.see-work{font-size:1rem;margin-top:min(.8rem,1.4svh);padding:.15rem .4rem}
+.unsure a{color:var(--ink);font-weight:600;text-decoration:underline;text-decoration-color:var(--orange);text-decoration-thickness:2px;text-underline-offset:.4em}
 @media (max-width:860px){.panel .screen{width:min(100vw - 2*var(--pad),66svh)}.panel .cap{margin-bottom:.4rem}}
 @media (max-height:520px) and (orientation:landscape){
   .intro{grid-template:"h p" 1.4fr "r p" auto "l p" 1fr/1.15fr 1fr}
-  .see-work{display:none}
   .panel .cap{font-size:.95rem;margin-bottom:.4rem}.panel .screen{width:min(76vw,80svh)}
   #menu a{font-size:1.45rem}
 }
 .topics{margin-bottom:2rem}
 @media (max-height:600px) and (orientation:portrait){.d-lib{display:none}}
+/* no free gap for the lamp between the name and the menu at these widths */
+@media (min-width:861px) and (max-width:980px){.d-lamp{display:none}}
