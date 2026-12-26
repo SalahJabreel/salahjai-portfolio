@@ -203,6 +203,17 @@ $$('[data-ask]').forEach(a => a.addEventListener('click', () => $(`.ask [data-id
   };
   const pick = () => { const busy = open.flat().map(o => o.kind), k = queue.find(k => !busy.includes(k)); queue = queue.filter(x => x !== k).concat(k); return k; };
   const live = el => $$('.win', wall).forEach(x => x.classList.toggle('live', x === el));
+  /* a window lives about 5 s, so its story is told once inside that time: steps come quicker, the end holds until it leaves */
+  const pace = el => {
+    const all = el.getAnimations({ subtree: true }).filter(a => a.animationName && a.timeline === document.timeline), T = a => a.effect.getTiming();
+    const f = Math.max(1.7, ...all.map(a => T(a).delay / 2500));
+    all.forEach(a => {
+      const { delay, duration: d, iterations } = T(a), n = a.animationName, loop = iterations === Infinity;
+      if (n === 'talk' || n === 'voice') a.effect.updateTiming({ delay: delay / 1.8, duration: d / 1.8 });
+      else if (n === 'down') a.effect.updateTiming({ delay: delay / f, duration: d / f, iterations: 1 });
+      else a.effect.updateTiming({ delay: delay / f, duration: loop && d >= 4500 ? 6200 : d / (loop ? 1.4 : 1.8) });
+    });
+  };
   const show = (side, s) => {
     const kind = pick(), [cls, html, ratio, , img] = KIND[kind]; let { x, y, w, h } = s;
     if (ratio) { const hh = Math.min(h, w * ratio), ww = hh / ratio; x += (w - ww) / 2; y += (h - hh) / 2; w = ww; h = hh; }
@@ -213,30 +224,31 @@ $$('[data-ask]').forEach(a => a.addEventListener('click', () => $(`.ask [data-id
     el.innerHTML = html(w, h, tiny); wall.append(el); el.offsetWidth; el.classList.add('on');
     if (!calm && !held) live(el);
     open[side].push({ el, kind });
+    pace(el);
   };
   const change = side => {
     const old = open[side]; open[side] = [];
-    old.forEach((o, i) => later(() => { o.el.classList.remove('live'); o.el.classList.add('off'); later(() => o.el.remove(), 560); }, i * 170));
+    old.forEach((o, i) => later(() => { o.el.classList.remove('live'); o.el.classList.add('off'); later(() => o.el.remove(), 260); }, i * 80));
     const list = arrange(room(), turn[side] + side); turn[side]++;
-    const wait = old.length ? old.length * 170 + 480 : 0;
-    list.forEach((s, i) => calm ? show(side, s) : later(() => show(side, s), wait + i * 420));
+    const wait = old.length ? old.length * 80 + 180 : 0;
+    list.forEach((s, i) => calm ? show(side, s) : later(() => show(side, s), wait + i * 150));
   };
-  const start = () => { timers.forEach(clearTimeout); timers = []; wall.replaceChildren(); open = [[], []]; turn = [0, 0]; held = null; change(0); calm ? change(1) : later(() => change(1), 1300); };
+  const start = () => { timers.forEach(clearTimeout); timers = []; wall.replaceChildren(); open = [[], []]; turn = [0, 0]; held = null; change(0); calm ? change(1) : later(() => change(1), 500); };
   start();
   let size = [innerWidth, innerHeight], wait;
   addEventListener('resize', () => { if (innerWidth === size[0] && Math.abs(innerHeight - size[1]) < 90) return; clearTimeout(wait); wait = setTimeout(() => { size = [innerWidth, innerHeight]; start(); }, 250); });
 
   /* the pointer wakes a window: it turns live, tells its story from the start and stays while it is watched */
-  wall.addEventListener('pointerover', e => { const el = e.target.closest('.win.on:not(.off)'); if (!el || el === held) return; held = el; el.classList.add('held'); if (!calm) { live(el); const b = el.lastElementChild; b.replaceWith(b.cloneNode(true)); } });
+  wall.addEventListener('pointerover', e => { const el = e.target.closest('.win.on:not(.off)'); if (!el || el === held) return; held = el; el.classList.add('held'); if (!calm) { live(el); const b = el.lastElementChild; b.replaceWith(b.cloneNode(true)); pace(el); } });
   wall.addEventListener('pointerout', e => { const el = e.target.closest('.win'); if (el && !el.contains(e.relatedTarget)) { el.classList.remove('held'); if (held === el) held = null; } });
   if (calm) return;
   new IntersectionObserver(e => { seen = e[0].isIntersecting; $('.intro-pic').classList.toggle('rest', !seen); }).observe($('.intro-pic'));
-  /* every 2.2 s the light moves to the next window; every third beat one side changes */
+  /* the two sides take turns: one changes every 2.7 s, so a window stays about 5 s; between changes the light moves on */
   let beat = 0, side = 0;
   setInterval(() => {
     if (!seen || document.hidden || held) return;
-    if (++beat % 3 === 0 && beat > 3) { change(side); side = 1 - side; return; }
+    if (++beat % 2 === 0) { if (beat > 2) { change(side); side = 1 - side; } return; }
     const all = open.flat(); if (all.length) live(all[spot++ % all.length].el);
-  }, 2200);
+  }, 1350);
   let left = 1500; setInterval(() => { left = left > 1 ? left - 1 : 1500; $$('[data-clock]').forEach(x => (x.textContent = `${String(Math.floor(left / 60)).padStart(2, '0')}:${String(left % 60).padStart(2, '0')}`)); }, 1000);
 })();
